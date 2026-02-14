@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine Marion ❤️</title>
+
+<style>
+/* Night sky background */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(ellipse at bottom, #0b0c2b 0%, #000000 100%);
+    text-align: center;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Star twinkle */
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.container { padding: 20px; }
+
+h1 {
+    font-size: 2.5rem;
+    margin-top: 20px;
+    color: #ff9aec;
+    text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff1a75;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4da6; }
+    to { text-shadow: 0 0 25px #ff1a75; }
+}
+
+p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 20px auto;
+    line-height: 1.6;
+}
+
+/* Photo */
+.photo {
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    margin: 15px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Love letter popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1b1b2f;
+    color: #ff9aec;
+    padding: 20px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 400px;
+    box-shadow: 0 0 20px rgba(255,77,166,0.7);
+    z-index: 1000;
+}
+
+/* Buttons */
+button {
+    background: #ff1a75;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+}
+button:hover { background: #e6005c; }
+
+/* Hearts & roses */
+.heart, .rose {
+    position: fixed;
+    bottom: -10px;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+}
+.rose { color: red; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Fireworks canvas */
+canvas { position: fixed; top:0; left:0; pointer-events: none; }
+</style>
+</head>
+
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- Fireworks canvas -->
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+<h1>Happy Valentine’s Day, Marion ❤️</h1>
+
+<!-- Your single custom photo -->
+<img class="photo" src="MAR.jpg" alt="Marion">
+
+<p>
+Marion, from the moment I met you, my days became brighter and my
+smiles became easier. You are special in a way words can hardly explain.
+This little page is just a small reminder of how much I admire you.
+I hope today is filled with happiness, laughter, and all the love
+you deserve. 💕
+</p>
+
+<p style="font-weight:bold;">
+You make my world more beautiful just by being in it. I am glad you are my Valentine ❤️
+</p>
+
+<button onclick="openLetter()">Open Love Letter 💌</button>
+</div>
+
+<!-- Love letter popup -->
+<div class="popup" id="letter">
+<h3>For Marion ❤️</h3>
+<p>
+Marion, every moment with you feels magical.
+Your smile brightens my days and your presence
+makes everything better. I’m grateful for you
+today and always. Happy Valentine’s Day ❤️
+</p>
+<button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+/* Floating hearts & roses */
+function createFloat(symbol, className) {
+    const el = document.createElement("div");
+    el.className = className;
+    el.innerText = symbol;
+    el.style.left = Math.random()*100+"vw";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+}
+setInterval(()=>createFloat("❤️","heart"),300);
+setInterval(()=>createFloat("🌹","rose"),800);
+
+/* Love letter popup */
+function openLetter(){ document.getElementById("letter").style.display="block"; }
+function closeLetter(){ document.getElementById("letter").style.display="none"; }
+
+/* Fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+function firework(){
+    const x = Math.random()*canvas.width;
+    const y = Math.random()*canvas.height/2;
+    for(let i=0;i<30;i++){
+        ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+        ctx.beginPath();
+        ctx.arc(x+Math.random()*50-25,y+Math.random()*50-25,3,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    firework();
+},500);
+
+/* Night sky stars */
+const starsDiv = document.getElementById("stars");
+for(let i=0;i<150;i++){
+    const star = document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.width = star.style.height = (Math.random()*2+1)+"px";
+    starsDiv.appendChild(star);
+}
+</script>
+
+</body>
+</html>
